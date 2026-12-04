@@ -127,4 +127,4 @@ FEUILLE SIMPLE DE SCRIPTE — 04/12/2026
 [R] Options Standard, Technique, Personnalisée, impression, feuille vierge et champs d’en-tête conservées.
 [R] Guide texte et PDF de la grille mis à jour.
 [ ] Tests navigateur et impression de cette évolution non exécutés.
-[R] Code, guide et ZIP synchronisés dans Drive ; sources et suivi synchronisés sur GitHub main (commit dc7763722d746ba9882354150f169035809ca11e).
+[R] Code, guide et ZIP synchronisés dans Drive ; sources et suivi synchronisés sur GitHub main (commit b5e12ed2b0186e846ef7bfdd2cfdb60a8ec7bd25).
