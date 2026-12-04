@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autorisation de droit à l’image — Falcon Keys</title>
+<link rel="stylesheet" href="../../assets/css/app.css">
+<style>
+.contract-layout{display:grid;grid-template-columns:minmax(320px, .85fr) minmax(400px,1.15fr);gap:22px;align-items:start}
+.contract-form,.contract-paper{background:#17191d;border:1px solid #35373b;border-radius:10px;padding:22px}
+.contract-form h2{color:#d8b76e;font-size:15px;margin:20px 0 10px}
+.contract-form h2:first-child{margin-top:0}
+.contract-form label{display:grid;gap:6px;color:#c8c8c8;font-size:12px;margin:10px 0}
+.contract-form input,.contract-form textarea,.contract-form select{width:100%;background:#101114;color:#eee;border:1px solid #45474b;border-radius:5px;padding:10px;font:inherit}
+.contract-form textarea{min-height:75px;resize:vertical}
+.contract-checks{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
+.contract-checks label{display:flex;align-items:center}
+.contract-checks input{width:auto}
+.contract-paper{background:#fff;color:#202126;min-height:780px;padding:36px 40px;font:12px/1.55 Georgia,serif}
+.contract-paper h2{text-align:center;color:#202126;font:700 19px/1.3 Georgia,serif;margin:0 0 24px}
+.contract-paper h3{font:bold 12px Georgia,serif;margin:16px 0 5px}
+.contract-paper p{margin:8px 0;white-space:pre-line}
+.contract-paper .signatures{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:38px}
+.contract-paper .signature{border-top:1px solid #555;padding-top:8px;min-height:85px}
+.legal-note{font-size:11px;color:#9e9e9e;line-height:1.55}
+@media(max-width:900px){.contract-layout{grid-template-columns:1fr}.contract-paper{min-height:0}}
+@media print{
+ body{background:#fff!important;color:#111!important}
+ .app-header,.page-heading,.contract-form,.bottom-nav,.legal-note{display:none!important}
+ main{max-width:none!important;margin:0!important;padding:0!important}
+ .contract-layout{display:block}
+ .contract-paper{border:0;border-radius:0;padding:0;min-height:0}
+ .contract-paper h2{font-size:17pt}
+ .contract-paper p{font-size:11pt}
+ @page{size:A4;margin:18mm}
+}
+</style>
+</head>
+<body>
+<header class="app-header"><a class="brand" href="../index.html"><span class="brand-mark">FK</span><span>FALCON KEYS<small>PRODUCTION TOOLS</small></span></a><a class="button secondary" href="../index.html">← Accueil</a></header>
+<main>
+<div class="page-heading"><div><p class="eyebrow">DOCUMENT DE TOURNAGE</p><h1>Autorisation de droit à l’image</h1><p class="muted">Préremplissez les informations du projet, relisez chaque choix avec la personne concernée, puis imprimez le document.</p></div></div>
+<div class="contract-layout">
+<form class="contract-form" id="form">
+<h2>Projet et responsable</h2>
+<label>Film ou projet<input name="project" autocomplete="off"></label>
+<label>Production ou responsable de la diffusion<input name="producer"></label>
+<label>Adresse ou coordonnées du responsable<input name="producerAddress"></label>
+<label>Réalisateur / photographe<input name="creator"></label>
+<label>Lieu de tournage<input name="location"></label>
+<label>Date de la prise de vue<input name="shootDate" type="date"></label>
+<h2>Personne filmée ou photographiée</h2>
+<label>Nom et prénom<input name="person"></label>
+<label>Date de naissance<input name="birthDate" type="date"></label>
+<label>Adresse<input name="personAddress"></label>
+<label>Courriel ou téléphone (facultatif)<input name="contact"></label>
+<h2>Autorisation</h2>
+<label>Nature des images<textarea name="imageDescription">Photographies et/ou séquences vidéo réalisées dans le cadre du projet indiqué ci-dessus.</textarea></label>
+<label>Finalité précise de l’utilisation<textarea name="purpose" placeholder="Ex. film de fiction, bande-annonce, communication autour du film…"></textarea></label>
+<label>Supports et modes de diffusion<textarea name="media" placeholder="Ex. projections, festivals, site de la production, réseaux sociaux…"></textarea></label>
+<label>Territoire concerné<input name="territory" placeholder="Ex. France, monde entier"></label>
+<label>Durée de l’autorisation<input name="duration" placeholder="Ex. 5 ans à compter de la signature"></label>
+<label>Rémunération ou contrepartie<input name="compensation" placeholder="Ex. autorisation consentie à titre gratuit / montant et modalités"></label>
+<label>Restrictions ou précisions<textarea name="restrictions" placeholder="Indiquez les limites convenues, le cas échéant."></textarea></label>
+<h2>Autorité parentale si la personne est mineure</h2>
+<label>Nom et qualité du représentant légal<input name="guardian"></label>
+<label>Coordonnées du représentant légal<input name="guardianContact"></label>
+<div class="form-actions"><button class="button primary" type="button" id="print">Imprimer / Enregistrer en PDF</button><button class="button secondary" type="reset">Effacer les champs</button></div>
+<p class="legal-note">Les champs sont conservés dans cette page uniquement pendant son ouverture. Les informations de production disponibles dans le navigateur peuvent être proposées automatiquement. Vérifiez le périmètre, la durée, la rémunération et les autorisations requises avant toute signature.</p>
+</form>
+<article class="contract-paper" id="document" aria-live="polite"></article>
+</div>
+</main>
+<nav class="bottom-nav"><a href="../index.html">Accueil</a><a href="../Feuille de scripte/index.html">Feuille de scripte</a><a href="../../app.html#service">Feuille de service</a></nav>
+<script src="contract.js"></script>
+</body></html>
