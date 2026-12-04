@@ -8,7 +8,7 @@ Les champs d’en-tête sont facultatifs : logo, titre, société, producteur, r
 
 2. CHOISIR UNE CONFIGURATION
 Quatre préréglages sont disponibles :
-- Simplifiée : séquence, plan, prise, qualité, prise retenue, observations.
+- Feuille simple · A4 paysage : une page, 10 lignes d’écriture, plan, prise, durée, action/dialogue, raccords et observations, « À garder ». La ligne scène / intérieur-extérieur / jour-nuit / décor apparaît au-dessus du tableau.
 - Standard : colonnes principales, dont timecode, durée, caméra, optique, valeur de plan et raccords.
 - Technique : caméra, optique, fichiers, carte, cadence, diaphragme, ISO, shutter, filtre ND et balance des blancs.
 - Personnalisée : sélection libre.
@@ -26,7 +26,7 @@ Choisissez le format A4 portrait ou paysage, puis 10, 15, 20, 25 lignes par page
 L’aperçu se met à jour lorsque vous changez les paramètres. Les préférences sont enregistrées automatiquement sur l’appareil et dans le navigateur utilisés.
 
 5. PRODUIRE UNE FEUILLE VIERGE
-Les lignes du tableau restent toujours vides pour permettre une écriture manuscrite pendant le tournage. « Créer une feuille vierge » masque les informations de l’en-tête pour produire une grille sans identité de production. Le profil commun de production n’est pas effacé.
+Les lignes du tableau restent toujours vides pour permettre une écriture manuscrite pendant le tournage. Le préréglage « Feuille simple · A4 paysage » prépare une page lisible avec les repères de scène et six colonnes essentielles : plan, prise, durée, action/dialogue, raccords et observations, « À garder ». « Créer une feuille vierge » masque les informations de l’en-tête pour produire une grille sans identité de production. Le profil commun de production n’est pas effacé.
 
 6. IMPRIMER OU ENREGISTRER EN PDF
 Utilisez « Imprimer » ou « Générer le PDF ». Dans la boîte d’impression, vérifiez l’orientation A4, l’échelle et les marges. Pour créer un PDF, choisissez « Enregistrer au format PDF ». Contrôlez l’aperçu avant de valider.

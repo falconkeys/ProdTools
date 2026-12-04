@@ -83,3 +83,9 @@ Authentification et publication suivies séparément de la recette. Aucune valid
 
 PRÉCISION DE LOCALISATION — 04/12/2026
 À la demande de Guillaume, le point d’entrée applicatif et GUIDE_UTILISATEUR.pdf sont disponibles ensemble à la racine du dossier Pages. Les liens depuis cet index utilisent les chemins relatifs à Pages. Le ZIP final a été extrait dans un chemin déplacé et retesté hors ligne.
+
+MAJ FEUILLE SIMPLE DE SCRIPTE — 04/12/2026
+Maquette validée par Guillaume. Développement réalisé dans le seul module Feuille de scripte : ajout du préréglage « Feuille simple · A4 paysage », grille manuscrite de 10 lignes, repères scène/INT.-EXT./jour-nuit/décor et colonnes plan, prise, durée, action/dialogue, raccords et observations, « À garder ». Les préréglages avancés restent présents. Guide de grille mis à jour.
+Fichiers modifiés : Pages/Feuille de scripte/index.html, Pages/Feuille de scripte/Guide_grille_de_scripte.txt, Pages/Feuille de scripte/Guide_grille_de_scripte.pdf, assets/js/script-page.js, assets/css/app.css.
+État vérifiable : implémentation présente dans les sources locales du ZIP courant. Aucun test fonctionnel ou navigateur n’a été lancé pour cette modification ; ne pas la compter comme validée. Synchronisation Drive de cette modification à terminer.
+Prochaine action : mettre à jour les fichiers dédiés et l’archive du dossier Drive, puis vérifier les fichiers réécrits.

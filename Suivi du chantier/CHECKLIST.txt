@@ -120,3 +120,11 @@ ARBORESCENCE ET GUIDE — 04/12/2026
 [ ] Safari, Windows et clé USB physique.
 
 [ V ] Index de lancement et GUIDE_UTILISATEUR.pdf présents côte à côte à la racine de Pages ; liens relatifs retestés hors ligne.
+
+FEUILLE SIMPLE DE SCRIPTE — 04/12/2026
+[R] Maquette A4 paysage approuvée par Guillaume.
+[R] Nouveau préréglage de grille simple ajouté : contexte de scène, six colonnes essentielles et 10 lignes manuscrites par page.
+[R] Options Standard, Technique, Personnalisée, impression, feuille vierge et champs d’en-tête conservées.
+[R] Guide texte et PDF de la grille mis à jour.
+[ ] Tests navigateur et impression de cette évolution non exécutés.
+[ ] Synchronisation du code et de l’archive vers Drive à terminer.
