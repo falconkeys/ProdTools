@@ -1,9 +1,532 @@
-FALCON KEYS — Production Tools
+FALCON KEYS — PRODUCTION TOOLS
+Cahier des charges fonctionnel et technique — Version 1.0 — Projet prioritaire
 
-Générateurs de feuilles de scripte et de service. Formulaires partagés, équipes et planning dynamiques, colonnes personnalisables, aperçu direct, A4 portrait/paysage, impression PDF, import/export JSON et sauvegarde locale.
+Objectif : application HTML5, CSS et JavaScript autonome, responsive, sans API, IA, CDN ni serveur obligatoire, utilisable hors ligne sur macOS et Windows et transportable sur clé USB.
 
-Architecture : HTML/CSS/JS, ressources locales, chemins relatifs, CSS partagé, interface responsive, thème Cinema Gold anthracite et or, navigation inférieure. Données de projet locales, import/export, aucune dépendance réseau obligatoire. Documents imprimables sur fond blanc.
+V1 limitée à deux générateurs : feuilles de scripte et feuilles de service. Aucun autre générateur avant validation de la V1.
 
-Validation : navigation, formulaires, persistance, import/export, fonctionnement hors ligne, responsive, impression et non-régression. Distinguer tests réels et inspection du code. Livrer ZIP autonome, documentation et exemples fictifs. Ne publier aucune donnée personnelle ni secret.
+Interface Cinema Gold : fond anthracite, accents dorés, texte clair, panneaux sobres, navigation inférieure persistante et homogène. Documents imprimés sur fond blanc. Accueil avec deux accès principaux et un accès secondaire aux paramètres de production.
 
-Statut : spécification initiale, développement non validé.
+Données communes : titre, société, logo, producteur, réalisateur, date, journée, lieu, contacts. Profil permanent, sauvegarde locale, nouveau projet, import/export JSON transportable et restauration.
+
+Feuille de scripte : champs facultatifs titre, société, logo, producteur, réalisateur, scripte, date, journée/nombre total, lieu et caméra. Colonnes configurables parmi séquence, plan, prise, timecode, durée, caméra, optique, valeur de plan, qualité, prise retenue, raccords et observations. Sélection, réorganisation et redimensionnement. Format A4 portrait/paysage, lignes et pages réglables, numérotation, en-tête répété, tableau vierge, aperçu automatique, imprimer/PDF, nouvelle feuille vierge et réinitialisation.
+
+Feuille de service : informations générales, horaires, lieux, contacts, transports, stationnement, repas et consignes. Tables dynamiques modifiables pour équipe technique, équipe artistique et programme. Ajout, suppression et réorganisation des lignes. Rubriques vides masquables. Deux sorties : générer la feuille de service ou ouvrir la feuille de scripte avec les informations communes.
+
+Impression : aperçu, A4 portrait/paysage, marges régulières, absence de débordement et de texte coupé, sauts maîtrisés, en-têtes répétés, pagination, masquage de l'interface et proposition de nom de fichier.
+
+Organisation : index.html, CSS commun, JavaScript partagé, dossiers générateurs, paramètres, assets, documentation, exemples et suivi. Livrables attendus : application HTML, ZIP autonome, guide utilisateur PDF, README, exemples des deux documents, rapport de tests, documentation technique et fichiers de reprise.
+
+Validation V1 : pages et liens, formulaires, lignes dynamiques, aperçus, partage des données, sauvegarde/restauration, impression, fonctionnement hors ligne, absence de bug bloquant et documentation. Aucun critère ne sera déclaré validé sans test observable.
+
+
+ANNEXE — RAPPORT DE SCRIPTE (mise à jour du 04/12/2026)
+
+En-tête : logo, titre, société, producteur, réalisateur, directeur de la photographie, scripte, date, numéro et total de journées, lieu, caméra. Tous facultatifs, les données partagées sont reprises depuis le profil/feuille de service.
+
+Colonnes principales : séquence, plan, prise, timecode, durée, caméra, optique, valeur de plan, qualité, prise retenue, raccords, observations. Colonnes techniques : fichier vidéo, carte/bobine, fichier son, intérieur/extérieur, jour/nuit, mouvement caméra, FPS, diaphragme, ND, balance blancs, ISO, shutter, type de son, commentaires réalisation et montage.
+
+Options : cases à cocher, activer/désactiver tout, ordre, largeurs ajustées à la surface, avertissement de lisibilité, restaurer configuration, préférences sauvegardées. Les colonnes techniques sont inactives par défaut. Préréglages simplifié, standard, technique et personnalisé. Pages A4 portrait/paysage, 10/15/20/25 ou lignes personnalisées, nombre de pages, visibilité logo, répétition en-tête et titres, pagination, aperçu direct, feuille vierge et impression PDF. Les lignes restent vides pour écriture manuscrite.
+
+
+ANNEXE — FEUILLE DE SERVICE (04/12/2026)
+
+Falcon Keys — Production Tools
+
+Mise à jour du générateur de feuilles de service
+
+Vérifier le générateur existant et compléter les fonctionnalités et les champs manquants.
+
+Ne pas recréer le générateur s’il existe déjà. Conserver les fonctionnalités opérationnelles, le CSS global, la navigation et l’identité graphique Cinema Gold.
+
+1. Informations générales de production
+
+* Logo de production.
+* Titre du film.
+* Type de projet (film, court-métrage, clip, publicité, documentaire, etc.).
+* Société de production.
+* Producteur.
+* Directeur de production.
+* Réalisateur.
+* Assistant réalisateur.
+* Directeur de la photographie.
+* Régisseur général.
+* Scripte.
+* Date de tournage.
+* Numéro de journée de tournage.
+* Nombre total de journées de tournage.
+* Numéro de version de la feuille de service.
+
+Tous les champs sont facultatifs.
+
+Les informations communes doivent être partagées avec le générateur de feuilles de scripte.
+
+2. Informations générales de la journée
+
+* Heure de convocation générale.
+* Heure de début de préparation.
+* Heure de début de tournage.
+* Heure de pause déjeuner.
+* Heure de reprise.
+* Heure de fin prévisionnelle du tournage.
+* Heure de rangement.
+* Heure de départ.
+* Heure de lever du soleil.
+* Heure de coucher du soleil.
+* Prévisions météorologiques.
+* Température prévisionnelle.
+
+Les informations météorologiques sont renseignées manuellement. Ne pas utiliser d’API externe.
+
+3. Lieux de tournage
+
+Permettre l’ajout de plusieurs lieux.
+
+Pour chaque lieu :
+
+* Nom du lieu.
+* Nom du décor.
+* Adresse complète.
+* Code postal.
+* Ville.
+* Lien Google Maps facultatif.
+* Informations d’accès.
+* Code d’entrée.
+* Étage.
+* Stationnement.
+* Transports en commun.
+* Contact sur place.
+* Téléphone.
+* Observations.
+
+Ajouter une bulle avec un bouton « + » permettant d’ajouter autant de lieux que nécessaire.
+
+Permettre la suppression, la duplication et la réorganisation des lieux.
+
+4. Équipe technique
+
+Créer un tableau dynamique contenant les colonnes suivantes :
+
+* Département.
+* Fonction.
+* Nom et prénom.
+* Heure de convocation.
+* Heure de fin prévisionnelle.
+* Téléphone.
+* Adresse e-mail.
+* Observations.
+
+Prévoir des suggestions de fonctions :
+
+* Production.
+* Réalisation.
+* Assistant réalisation.
+* Image.
+* Cadreur.
+* Assistant caméra.
+* Lumière.
+* Machinerie.
+* Son.
+* Scripte.
+* Régie.
+* Décoration.
+* Accessoires.
+* Costumes.
+* Maquillage.
+* Coiffure.
+* Photographe de plateau.
+* Making-of.
+* Autre fonction personnalisée.
+
+Ajouter une bulle « + » sous le tableau pour ajouter un membre de l’équipe.
+
+Permettre de supprimer, dupliquer et réorganiser chaque ligne.
+
+5. Comédiens et artistes
+
+Créer un tableau dynamique contenant :
+
+* Nom et prénom.
+* Personnage / Rôle.
+* Numéro de personnage.
+* Heure de convocation.
+* Heure de maquillage.
+* Heure de coiffure.
+* Heure de préparation costume.
+* Heure de passage sur le plateau.
+* Heure de fin prévisionnelle.
+* Téléphone.
+* Observations.
+
+Ajouter une bulle « + » pour ajouter un comédien ou un artiste.
+
+Permettre la suppression, la duplication et la réorganisation des lignes.
+
+6. Figuration
+
+Créer une rubrique facultative contenant :
+
+* Nom ou groupe.
+* Nombre de figurants.
+* Type de figuration.
+* Heure de convocation.
+* Heure de préparation.
+* Heure de passage.
+* Responsable.
+* Téléphone.
+* Observations.
+
+Prévoir les mêmes fonctionnalités d’ajout, de suppression et de réorganisation.
+
+7. Plan de travail de la journée
+
+Créer un tableau dynamique avec les colonnes suivantes :
+
+* Heure de début.
+* Heure de fin.
+* Durée prévisionnelle.
+* Numéro de séquence.
+* Numéro de plan.
+* INT. / EXT.
+* JOUR / NUIT.
+* Décor.
+* Description de la scène.
+* Personnages concernés.
+* Figuration.
+* Matériel spécifique.
+* Observations.
+
+Permettre d’ajouter différents types de lignes :
+
+* Préparation.
+* Installation.
+* Tournage.
+* Pause.
+* Déjeuner.
+* Déplacement.
+* Changement de décor.
+* Rangement.
+* Fin de journée.
+* Activité personnalisée.
+
+Calculer automatiquement la durée lorsque les heures de début et de fin sont renseignées.
+
+Permettre la modification manuelle des horaires.
+
+Signaler les éventuels chevauchements horaires sans empêcher la génération du document.
+
+Ajouter une bulle « + » permettant d’ajouter autant de lignes que nécessaire.
+
+8. Matériel et besoins techniques
+
+Créer une rubrique facultative avec les catégories suivantes :
+
+* Caméras.
+* Optiques.
+* Matériel lumière.
+* Machinerie.
+* Matériel son.
+* Accessoires.
+* Décoration.
+* Costumes.
+* Maquillage.
+* Effets spéciaux.
+* Véhicules.
+* Autres besoins.
+
+Pour chaque élément :
+
+* Désignation.
+* Quantité.
+* Responsable.
+* Observations.
+
+9. Régie et logistique
+
+Prévoir des champs pour :
+
+* Adresse du point de rendez-vous.
+* Adresse de la régie.
+* Stationnement des véhicules.
+* Stationnement de l’équipe.
+* Transports en commun.
+* Navettes.
+* Hébergement.
+* Restauration.
+* Adresse du lieu de restauration.
+* Horaires des repas.
+* Allergies et régimes alimentaires.
+* Toilettes.
+* Loges.
+* Espace maquillage et coiffure.
+* Consignes particulières.
+
+10. Contacts utiles et sécurité
+
+Créer une rubrique contenant :
+
+* Contact production.
+* Contact réalisation.
+* Contact régie.
+* Contact du lieu de tournage.
+* Responsable sécurité.
+* Adresse de l’hôpital le plus proche.
+* Téléphone de l’hôpital.
+* Numéros d’urgence.
+* Consignes de sécurité.
+* Risques particuliers.
+* Informations complémentaires.
+
+Permettre l’ajout de contacts personnalisés.
+
+Les informations locales doivent être renseignées manuellement.
+
+11. Informations complémentaires
+
+Prévoir plusieurs zones de texte libre :
+
+* Consignes générales.
+* Informations importantes.
+* Notes de réalisation.
+* Notes de production.
+* Notes de régie.
+* Consignes vestimentaires.
+* Informations pour les comédiens.
+* Informations pour l’équipe technique.
+
+12. Personnalisation du document
+
+Toutes les rubriques doivent pouvoir être activées ou désactivées individuellement.
+
+Prévoir :
+
+* Cases à cocher pour chaque rubrique.
+* Cases à cocher pour chaque colonne des tableaux.
+* Tout sélectionner.
+* Tout désélectionner.
+* Réorganisation des rubriques.
+* Réorganisation des colonnes.
+* Modification de la largeur des colonnes.
+* Rétablissement de la configuration par défaut.
+* Sauvegarde des préférences.
+* Masquage automatique des rubriques vides.
+* Masquage automatique des champs non renseignés.
+
+Permettre également de masquer les coordonnées personnelles dans le document final.
+
+Les champs et rubriques désactivés ne doivent pas apparaître dans le PDF.
+
+13. Préréglages
+
+Ajouter quatre configurations prédéfinies.
+
+Feuille de service simplifiée
+
+Destinée aux petits tournages et aux équipes réduites.
+
+* Informations générales.
+* Horaires.
+* Lieux.
+* Équipe technique.
+* Comédiens.
+* Plan de travail.
+* Contacts utiles.
+* Observations.
+
+Feuille de service standard
+
+Destinée aux courts-métrages, clips et productions audiovisuelles courantes.
+
+* Informations générales.
+* Horaires.
+* Lieux.
+* Équipe technique.
+* Comédiens.
+* Plan de travail.
+* Matériel.
+* Régie.
+* Contacts utiles.
+* Consignes.
+
+Feuille de service complète
+
+Destinée aux productions plus importantes.
+
+Toutes les rubriques sont disponibles et activées.
+
+Feuille de service personnalisée
+
+Sélection libre des rubriques et des colonnes.
+
+Chaque préréglage doit rester entièrement modifiable.
+
+14. Mise en page et génération
+
+Prévoir :
+
+* Format A4 portrait.
+* Format A4 paysage.
+* Aperçu en direct.
+* Affichage facultatif du logo.
+* Numérotation automatique des pages.
+* Répétition des en-têtes des tableaux.
+* Gestion automatique des sauts de page.
+* Marges adaptées à l’impression.
+* Fond blanc pour les documents imprimés.
+* Impression.
+* Enregistrement PDF.
+
+Éviter autant que possible de couper une ligne de tableau entre deux pages.
+
+Afficher un avertissement si le nombre de colonnes sélectionnées risque de rendre le document illisible.
+
+La feuille de service doit avoir une présentation professionnelle, claire et facilement consultable sur un plateau de tournage.
+
+15. Boutons de génération
+
+Prévoir deux boutons principaux :
+
+Générer la feuille de service
+
+Génère le document à partir des informations renseignées et des rubriques sélectionnées.
+
+Générer la feuille de scripte
+
+Ouvre le générateur de feuilles de scripte en récupérant automatiquement les informations communes :
+
+* Logo.
+* Titre du film.
+* Production.
+* Producteur.
+* Réalisateur.
+* Directeur de la photographie.
+* Scripte.
+* Date.
+* Numéro de journée.
+* Nombre total de journées.
+* Lieu de tournage.
+* Caméra.
+
+L’utilisateur peut ensuite personnaliser les colonnes de sa feuille de scripte avant de générer son PDF.
+
+Prévoir également les boutons :
+
+* Imprimer.
+* Enregistrer en PDF.
+* Sauvegarder.
+* Importer un projet.
+* Exporter un projet.
+* Dupliquer la journée.
+* Réinitialiser.
+
+16. Sauvegarde et gestion des journées
+
+Permettre :
+
+* La sauvegarde locale des données.
+* L’exportation au format JSON.
+* L’importation au format JSON.
+* La création d’une nouvelle journée.
+* La duplication d’une journée existante.
+* La conservation des informations générales du film.
+* La conservation des équipes et des comédiens.
+* La modification des horaires et du plan de travail pour chaque journée.
+
+La duplication d’une journée ne doit pas modifier la journée originale.
+
+Demander une confirmation avant toute suppression ou réinitialisation des données.
+
+17. Fonctionnement technique
+
+Respecter impérativement les contraintes du projet :
+
+* HTML5.
+* CSS global.
+* JavaScript.
+* Ressources entièrement locales.
+* Aucune API externe.
+* Aucune intelligence artificielle.
+* Aucun serveur obligatoire.
+* Fonctionnement hors ligne.
+* Compatibilité macOS et Windows.
+* Interface responsive.
+* Utilisation possible depuis une clé USB.
+
+Ne pas ajouter de nouveau générateur en dehors du périmètre de la V1.
+
+18. Tests obligatoires
+
+Vérifier :
+
+* Tous les champs de saisie.
+* L’ajout et la suppression des lignes.
+* La duplication des lignes.
+* La réorganisation des tableaux.
+* Les calculs de durée.
+* Les chevauchements horaires.
+* Les quatre préréglages.
+* Le masquage des rubriques vides.
+* Le masquage des coordonnées personnelles.
+* L’aperçu dynamique.
+* L’impression portrait et paysage.
+* Les documents multipages.
+* Les débordements de tableaux.
+* La sauvegarde locale.
+* L’importation et l’exportation JSON.
+* La duplication des journées.
+* Le transfert des données vers la feuille de scripte.
+* Le fonctionnement sans connexion Internet.
+* Les tests de non-régression.
+
+Distinguer les fonctionnalités développées des fonctionnalités réellement testées.
+
+19. Suivi d’avancement en direct
+
+Afficher régulièrement dans la conversation Work :
+
+* Barre de progression globale.
+* Pourcentage d’avancement par module.
+* Étape en cours.
+* Fichiers créés ou modifiés.
+* Fonctionnalités terminées.
+* Tests effectués.
+* Résultats des tests.
+* Anomalies détectées.
+* Corrections réalisées.
+* Prochaine action.
+* Blocages éventuels.
+
+Ne jamais inventer un pourcentage d’avancement.
+
+Continuer automatiquement le développement après chaque bilan intermédiaire, sauf blocage nécessitant une intervention humaine.
+
+20. Sauvegarde du chantier et publication
+
+Actualiser les fichiers suivants :
+
+* CAHIER_DES_CHARGES.txt
+* PROMPT_CREA.txt
+* PROMPT_REPRISE.txt
+* ETAT_DU_CHANTIER.txt
+* CHECKLIST.txt
+* JOURNAL_DES_MODIFICATIONS.txt
+* RAPPORT_DE_TESTS.txt
+* PROBLEMES_CONNUS.txt
+
+Dossier Google Drive du projet :
+
+https://drive.google.com/drive/folders/14l26zEoi0iapSD-wypsgMn3bV7BE9a1u
+
+Dépôt GitHub officiel :
+
+https://github.com/falconkeys/ProdTools
+
+Synchroniser progressivement le code source validé avec GitHub.
+
+Conserver la licence MIT.
+
+Ne jamais publier de données personnelles, de coordonnées privées ou de véritables informations de tournage.
+
+Utiliser uniquement des données fictives pour les démonstrations et les tests publics.
+
+Poursuivre ensuite le développement conformément au cahier des charges général de Falcon Keys — Production Tools.
