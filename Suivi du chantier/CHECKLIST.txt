@@ -118,3 +118,5 @@ ARBORESCENCE ET GUIDE — 04/12/2026
 [V] Archive extraite et déplacée, recette hors ligne dans Chromium.
 [V] Non-régression ciblée : JSON, nouvelle journée, transfert et pagination A4.
 [ ] Safari, Windows et clé USB physique.
+
+[ V ] Index de lancement et GUIDE_UTILISATEUR.pdf présents côte à côte à la racine de Pages ; liens relatifs retestés hors ligne.

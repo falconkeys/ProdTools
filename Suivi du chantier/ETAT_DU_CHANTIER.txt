@@ -80,3 +80,6 @@ Développement du jalon : navigation, guide, compatibilité des anciennes largeu
 Comparaison de départ : fichiers applicatifs de GitHub main et du ZIP Drive identiques.
 Le dossier Pages de Drive contient aussi des points d’entrée secondaires et des guides par module. Les guides spécialisés sont conservés dans la distribution. Les raccourcis supplémentaires ne sont pas utilisés par l’accueil principal.
 Authentification et publication suivies séparément de la recette. Aucune validation native multi-OS ni clé USB physique.
+
+PRÉCISION DE LOCALISATION — 04/12/2026
+À la demande de Guillaume, le point d’entrée applicatif et GUIDE_UTILISATEUR.pdf sont disponibles ensemble à la racine du dossier Pages. Les liens depuis cet index utilisent les chemins relatifs à Pages. Le ZIP final a été extrait dans un chemin déplacé et retesté hors ligne.
