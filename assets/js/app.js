@@ -26,7 +26,25 @@
   let state = loadState();
   let toastTimer;
   function blankState() { return { common: {}, script: { script: '', camera: '', rows: 12, orientation: 'portrait', columns: columnDefinitions.map(c => c[0]), widths: Object.fromEntries(columnDefinitions.map(c => [c[0], 100 / columnDefinitions.length])) }, service: { fields: {}, extra: {}, orientation: 'portrait', crew: [], cast: [], schedule: [] } }; }
-  function loadState() { try { return { ...blankState(), ...JSON.parse(localStorage.getItem(storageKey) || '{}') }; } catch { return blankState(); } }
+  function normalizeState(source = {}) {
+    const defaults = blankState(), incoming = source && typeof source === 'object' ? source : {};
+    const script = incoming.script && typeof incoming.script === 'object' ? incoming.script : {};
+    const service = incoming.service && typeof incoming.service === 'object' ? incoming.service : {};
+    return {
+      ...defaults, ...incoming,
+      common: { ...defaults.common, ...(incoming.common && typeof incoming.common === 'object' ? incoming.common : {}) },
+      script: { ...defaults.script, ...script,
+        columns: Array.isArray(script.columns) ? [...new Set(script.columns.filter(key => columnDefinitions.some(([id]) => id === key)))] : defaults.script.columns,
+        widths: { ...defaults.script.widths, ...(script.widths && typeof script.widths === 'object' ? script.widths : {}) } },
+      service: { ...defaults.service, ...service,
+        fields: { ...(service.fields && typeof service.fields === 'object' ? service.fields : {}) },
+        extra: { ...(service.extra && typeof service.extra === 'object' ? service.extra : {}) },
+        crew: Array.isArray(service.crew) ? service.crew.map(row => row && typeof row === 'object' ? row : {}) : [],
+        cast: Array.isArray(service.cast) ? service.cast.map(row => row && typeof row === 'object' ? row : {}) : [],
+        schedule: Array.isArray(service.schedule) ? service.schedule.map(row => row && typeof row === 'object' ? row : {}) : [] }
+    };
+  }
+  function loadState() { try { return normalizeState(JSON.parse(localStorage.getItem(storageKey) || '{}')); } catch { return blankState(); } }
   function saveState() { localStorage.setItem(storageKey, JSON.stringify(state)); document.getElementById('headerProject').textContent = state.common.title || 'Nouveau projet'; refreshPreviews(); }
   function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function inputMarkup(key, label, type = 'text', value = '') { return `<label>${esc(label)}${type === 'textarea' ? `<textarea data-key="${key}">${esc(value)}</textarea>` : `<input data-key="${key}" type="${type}" value="${esc(value)}">`}</label>`; }
@@ -97,7 +115,7 @@
   function download(name,contents,type) { const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([contents],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
   document.getElementById('logoFile').onchange=async event=>{const file=event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){showToast('Choisissez un fichier image.');return;}if(file.size>2*1024*1024){showToast('Le logo doit peser moins de 2 Mo.');return;}const reader=new FileReader();reader.onload=()=>{state.common.logoData=reader.result;state.common.logoName=file.name;try{saveState();showToast('Logo ajouté au projet.');}catch{showToast('Stockage local saturé. Essayez une image plus légère.');}};reader.readAsDataURL(file);};
   document.getElementById('exportProject').onclick=()=>download(`${(state.common.title||'production-tools').replace(/[^\p{L}\p{N}-]+/gu,'_')}.json`,JSON.stringify({format:'falcon-keys-production-tools',version:1,...state},null,2),'application/json');
-  document.getElementById('importProject').onchange=async event=>{try{const data=JSON.parse(await event.target.files[0].text());if(data.format!=='falcon-keys-production-tools') throw Error();state={...blankState(),...data};localStorage.setItem(storageKey,JSON.stringify(state));location.reload();}catch{showToast('Fichier JSON invalide ou non reconnu.');}};
+  document.getElementById('importProject').onchange=async event=>{try{const file=event.target.files?.[0];if(!file)throw Error();const data=JSON.parse(await file.text());if(data.format!=='falcon-keys-production-tools'||!data.version||typeof data!=='object')throw Error();state=normalizeState(data);localStorage.setItem(storageKey,JSON.stringify(state));location.reload();}catch{showToast('Fichier JSON invalide ou non reconnu.');}};
   window.addEventListener('afterprint',()=>{document.title='Falcon Keys — Production Tools';go('script');});
   saveState();
   const requestedView = location.hash.slice(1);
