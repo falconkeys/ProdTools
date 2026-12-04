@@ -1,0 +1,59 @@
+(() => {
+  const storageKey = 'falconKeysProductionTools.v1';
+  const mainColumns = [
+    ['sequence','Séquence'],['shot','Plan'],['take','Prise'],['timecode','Timecode'],['duration','Durée'],['camera','Caméra'],['lens','Optique'],['size','Valeur de plan'],['quality','Qualité de la prise'],['selected','Prise retenue'],['continuity','Raccords'],['notes','Observations']
+  ];
+  const technicalColumns = [
+    ['videoFile','Nom du fichier vidéo'],['card','Carte mémoire / Bobine'],['audioFile','Nom du fichier son'],['intExt','INT. / EXT.'],['dayNight','JOUR / NUIT'],['movement','Mouvement de caméra'],['fps','Cadence (FPS)'],['aperture','Diaphragme'],['nd','Filtre ND'],['whiteBalance','Balance des blancs'],['iso','Sensibilité ISO'],['shutter','Vitesse d’obturation / Shutter'],['sound','Son'],['directorNotes','Commentaires réalisation'],['editNotes','Commentaires montage']
+  ];
+  const defaultMain = mainColumns.map(([id]) => id);
+  const presets = {
+    simple:['sequence','shot','take','quality','selected','notes'],
+    standard:defaultMain,
+    technical:['sequence','shot','take','camera','lens','videoFile','card','audioFile','fps','aperture','iso','shutter','nd','whiteBalance','notes']
+  };
+  const fields = [['title','Titre du film'],['company','Société de production'],['producer','Producteur'],['director','Réalisateur'],['dp','Directeur de la photographie'],['script','Nom du ou de la scripte'],['date','Date de tournage','date'],['day','Numéro de journée de tournage','number'],['daysTotal','Nombre total de journées de tournage','number'],['location','Lieu de tournage'],['camera','Caméra utilisée']];
+  let project;
+  try { project=JSON.parse(localStorage.getItem(storageKey)||'{}'); } catch { project={}; }
+  project.common ||= {};
+  project.script ||= {};
+  const config=project.script;
+  config.columns ||= [...defaultMain];
+  config.widths ||= {};
+  config.rowsPerPage ||= 15;
+  config.pages ||= 1;
+  config.orientation ||= 'portrait';
+  config.showLogo ??= true;
+  config.repeatHeader ??= true;
+  config.repeatTitles ??= true;
+  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fieldRoot=document.querySelector('#fields');
+  fieldRoot.innerHTML=fields.map(([id,label,type='text'])=>`<label>${label}<input data-field="${id}" type="${type}" ${type==='number'?'min="1" step="1"':''} value="${esc(id==='script'?config.script:project.common[id])}"></label>`).join('');
+  const logoFile=document.querySelector('#logoFile');
+  if(project.common.logoName)document.querySelector('#logoStatus').textContent=`Logo chargé : ${project.common.logoName}`;
+  logoFile.onchange=()=>{const file=logoFile.files[0];if(!file)return;if(!file.type.startsWith('image/')||file.size>2*1024*1024){document.querySelector('#logoStatus').textContent='Choisissez une image de 2 Mo maximum.';logoFile.value='';return;}const reader=new FileReader();reader.onload=()=>{project.common.logoData=reader.result;project.common.logoName=file.name;document.querySelector('#logoStatus').textContent=`Logo chargé : ${file.name}`;save()};reader.readAsDataURL(file)};
+  function allColumns(){return [...mainColumns,...technicalColumns]}
+  function renderColumns(){for(const [root,group] of [['mainColumns',mainColumns],['technicalColumns',technicalColumns]])document.getElementById(root).innerHTML=group.map(([id,label])=>{const active=config.columns.includes(id),order=config.columns.indexOf(id);return `<label class="column-option"><input type="checkbox" data-column="${id}" ${active?'checked':''}>${label}${active?`<input class="column-width" aria-label="Largeur ${label}" type="number" min="1" max="100" value="${config.widths[id]||defaultWidth(id)}" data-width="${id}"><button type="button" data-move="${id}" data-dir="up" aria-label="Monter">↑</button><button type="button" data-move="${id}" data-dir="down" aria-label="Descendre">↓</button><span class="column-order">${order+1}</span>`:''}</label>`}).join('')}
+  function defaultWidth(id){return ['notes','continuity','directorNotes','editNotes'].includes(id)?2.4:1}
+  function normalizeWidths(){const sum=config.columns.reduce((total,id)=>total+Number(config.widths[id]||defaultWidth(id)),0)||1;return config.columns.map(id=>100*Number(config.widths[id]||defaultWidth(id))/sum)}
+  function render(){const cols=config.columns.map(id=>allColumns().find(column=>column[0]===id)).filter(Boolean);const meta=fields.filter(([id])=>id!=='script'&&project.common[id]).map(([id,label])=>`<div><b>${label} :</b> ${esc(project.common[id])}</div>`).join('');const logo=config.showLogo&&project.common.logoData?`<div class="doc-logo"><img src="${project.common.logoData}" alt="Logo de production"></div>`:'';const header=config.blankHeader?'':`<div class="report-heading">${logo}<div><h1>RAPPORT DE SCRIPTE</h1><div class="doc-meta">${meta}${config.script?`<div><b>Scripte :</b> ${esc(config.script)}</div>`:''}</div></div></div>`;const widths=normalizeWidths();const colgroup=cols.map((column,index)=>`<col style="width:${widths[index]}%">`).join('');const heads=cols.map(([,label])=>`<th>${label}</th>`).join('');const perPage=Number(config.rowsPerPage)||15,pages=Math.max(1,Math.min(20,Number(config.pages)||1));const html=Array.from({length:pages},(_,page)=>`<section class="report-page">${config.repeatHeader?`<header class="repeat-header">${header}<p class="sheet-day">Journée ${esc(project.common.day||'')} / ${esc(project.common.daysTotal||'')}</p></header>`:`${page===0?header:''}`}<table><colgroup>${colgroup}</colgroup>${config.repeatTitles||page===0?`<thead><tr>${heads}</tr></thead>`:''}<tbody>${Array.from({length:perPage},()=>`<tr>${cols.map(()=>'<td class="empty-cell">&nbsp;</td>').join('')}</tr>`).join('')}</tbody></table><footer class="report-page-number">${page+1} / ${pages}</footer></section>`).join('');document.querySelector('#preview').innerHTML=html;const limit=config.orientation==='portrait'?9:15;document.querySelector('#columnWarning').textContent=config.columns.length>limit?`Attention : ${config.columns.length} colonnes risquent de rendre la feuille illisible en A4 ${config.orientation==='portrait'?'portrait':'paysage'}. Essayez le paysage ou un préréglage plus simple.`:'';renderColumns()}
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify(project));render()}catch{document.querySelector('#logoStatus').textContent='Stockage saturé. Réduisez la taille du logo.'}}
+  function applyPreset(name){if(name==='custom')return;config.columns=[...presets[name]];config.preset=name;render();save()}
+  document.querySelector('#rows').value=String(config.rowsPerPage);document.querySelector('#pageCount').value=config.pages;document.querySelector('#orientation').value=config.orientation;document.querySelector('#showLogo').checked=config.showLogo;document.querySelector('#repeatHeader').checked=config.repeatHeader;document.querySelector('#repeatTitles').checked=config.repeatTitles;
+  document.querySelector('#customRows').value=config.rowsPerPage;document.querySelector('#rows').onchange=e=>{if(e.target.value!=='custom'){config.rowsPerPage=Number(e.target.value);document.querySelector('#customRows').value=config.rowsPerPage;save()}};
+  document.querySelector('#customRows').oninput=e=>{if(document.querySelector('#rows').value==='custom'){config.rowsPerPage=Math.max(1,Math.min(100,Number(e.target.value)||1));save()}};
+  document.querySelector('#pageCount').oninput=e=>{config.pages=Math.max(1,Math.min(20,Number(e.target.value)||1));save()};
+  document.querySelector('#orientation').onchange=e=>{config.orientation=e.target.value;save()};
+  document.querySelector('#showLogo').onchange=e=>{config.showLogo=e.target.checked;save()};document.querySelector('#repeatHeader').onchange=e=>{config.repeatHeader=e.target.checked;save()};document.querySelector('#repeatTitles').onchange=e=>{config.repeatTitles=e.target.checked;save()};
+  document.addEventListener('input',event=>{const target=event.target;if(target.dataset.field){config.blankHeader=false;if(target.dataset.field==='script')config.script=target.value;else project.common[target.dataset.field]=target.value;save()}if(target.dataset.width){config.widths[target.dataset.width]=Math.max(1,Math.min(100,Number(target.value)||1));save()}});
+  document.addEventListener('change',event=>{const target=event.target;if(target.dataset.column){config.columns=target.checked?[...config.columns,target.dataset.column]:config.columns.filter(id=>id!==target.dataset.column);config.preset='custom';save()}});
+  document.addEventListener('click',event=>{const move=event.target.closest('[data-move]');if(move){const i=config.columns.indexOf(move.dataset.move),j=i+(move.dataset.dir==='up'?-1:1);if(j>=0&&j<config.columns.length)[config.columns[i],config.columns[j]]=[config.columns[j],config.columns[i]];save();return}const preset=event.target.closest('[data-preset]');if(preset){applyPreset(preset.dataset.preset);return}});
+  document.querySelector('#selectAll').onclick=()=>{config.columns=allColumns().map(column=>column[0]);config.preset='custom';save()};
+  document.querySelector('#selectNone').onclick=()=>{config.columns=[];save()};
+  document.querySelector('#defaultColumns').onclick=()=>{config.blankHeader=false;config.columns=[...defaultMain];config.widths={};config.rowsPerPage=15;config.pages=1;config.orientation='portrait';config.showLogo=true;config.preset='standard';document.querySelector('#rows').value='15';document.querySelector('#pageCount').value=1;document.querySelector('#orientation').value='portrait';document.querySelector('#showLogo').checked=true;save()};
+  document.querySelector('#generate').onclick=()=>{save();document.querySelector('#preview').scrollIntoView({behavior:'smooth',block:'start'})};
+  document.querySelector('#blank').onclick=()=>{config.script='';config.blankHeader=true;fieldRoot.querySelector('[data-field="script"]').value='';save()};
+  document.querySelector('#reset').onclick=()=>{if(confirm('Réinitialiser les préférences et champs du rapport ? Les informations communes du projet seront conservées.')){project.script={};localStorage.setItem(storageKey,JSON.stringify(project));location.reload()}};
+  function print(){document.title=`${(project.common.title||'Production').replace(/[^\\p{L}\\p{N} -]+/gu,'').trim()} - Rapport de scripte`;const style=document.createElement('style');style.textContent=`@media print{@page{size:A4 ${config.orientation};margin:10mm 10mm 14mm;@bottom-right{content:counter(page) ' / ' counter(pages);font:8pt Arial;color:#555}}.report-page{break-after:page}.report-page:last-child{break-after:auto}.repeat-header{display:table-header-group}.report-page-number{display:none}}`;document.head.append(style);window.print()}
+  document.querySelector('#print').onclick=print;document.querySelector('#printOnly').onclick=print;render();
+})();
