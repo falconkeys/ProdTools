@@ -7,6 +7,7 @@ Ouvrir index.html dans un navigateur récent. L'application utilise HTML, CSS et
 ORGANISATION
 - index.html : accueil et accès aux générateurs.
 - Pages/Feuille de scripte/index.html : générateur autonome de rapport de scripte.
+- Pages/Feuille de scripte/Guide_grille_de_scripte.pdf et .txt : guide dédié au générateur.
 - Pages/Feuille de service/index.html : accès autonome au générateur de feuille de service.
 - Pages/app.html : application avec paramètres de production et feuille de service.
 - assets/css/app.css : styles communs et impression.
