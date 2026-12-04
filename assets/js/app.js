@@ -95,10 +95,10 @@
     document.getElementById('scriptPreview').innerHTML = scriptDocument();
     service?.refresh();
   }
-  function printDoc(html, orientation = 'portrait', documentName = 'Document de tournage') {
+  function printDoc(html, orientation = 'portrait', documentName = 'Document de tournage', projectTitle = state.common.title) {
     document.getElementById('printDocument').innerHTML = html;
-    const title = (state.common.title || 'Production').replace(/[^\p{L}\p{N} -]+/gu, '').trim();
-    document.title = `${title || 'Production'} - ${documentName}`;
+    const title = (projectTitle || '').replace(/[^\p{L}\p{N} -]+/gu, '').trim();
+    document.title = projectTitle === null ? documentName : `${title || 'Production'} - ${documentName}`;
     let style = document.getElementById('dynamicPrintStyle');
     if (!style) {
       style = document.createElement('style');
@@ -186,6 +186,7 @@
   service = window.setupService(state, {
     esc, save: saveState, notify: showToast, syncSettings, loadLogo, logo: logoData,
     print: (html, orientation) => printDoc(html, orientation, 'Feuille de service'),
+    printBlank: html => printDoc(html, 'portrait', 'Feuille de service vierge', null),
     reset: resetProject,
     import: () => document.getElementById('importProject').click(),
     export: () => document.getElementById('exportProject').click()

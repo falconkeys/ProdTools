@@ -143,7 +143,7 @@
         <label>Préréglage<select data-service-option="preset">${Object.entries({simple:'Simplifiée',standard:'Standard',complete:'Complète',custom:'Personnalisée'}).map(([key,label]) => `<option value="${key}" ${key === prefs().preset ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
         <label>Format d’impression<select data-service-option="orientation"><option value="portrait">A4 portrait</option><option value="landscape" ${prefs().orientation === 'landscape' ? 'selected' : ''}>A4 paysage</option></select></label></div>
         <div class="form-actions">${button('Nouvelle journée','newDay')}${button('Dupliquer la journée','duplicateDay')}${button('Supprimer la journée','deleteDay')}${button('Sauvegarder','save')}${button('Exporter un projet','export')}${button('Importer un projet','import')}${button('Réinitialiser','reset')}</div>
-        <div class="form-actions">${button('Tout sélectionner','all')}${button('Tout désélectionner','none')}${button('Configuration par défaut','default')}${button('Imprimer','print')}${button('Enregistrer en PDF','pdf')}</div>
+        <div class="form-actions">${button('Tout sélectionner','all')}${button('Tout désélectionner','none')}${button('Configuration par défaut','default')}${button('Imprimer','print')}${button('Enregistrer en PDF','pdf')}${button('Feuille vierge simple','blankSimple')}</div>
         <div class="form-actions">${checkbox('Afficher le logo','showLogo',prefs().showLogo)}${checkbox('Masquer les éléments vides','hideEmpty',prefs().hideEmpty)}${checkbox('Masquer les coordonnées personnelles','hidePrivate',prefs().hidePrivate)}</div>
         <p id="serviceWarnings" class="muted" role="status"></p>`;
       editor.innerHTML = prefs().order.map(key => {
@@ -193,6 +193,27 @@
     function documentMarkup() {
       return `<div class="service-document"><h1>FEUILLE DE SERVICE</h1>${prefs().order.map(printSection).join('')}</div>`;
     }
+    function blankServiceMarkup() {
+      const line = (label, height = 10) => `<div style="min-height:${height}mm;border-bottom:1px solid #999"><b>${label}</b></div>`;
+      const table = (labels, count) => `<table>
+        <thead><tr>${labels.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
+        <tbody>${Array.from({length: count}, () => `<tr>${labels.map(() => '<td style="height:8mm">&nbsp;</td>').join('')}</tr>`).join('')}</tbody>
+      </table>`;
+
+      return `<div class="service-document">
+        <h1>FEUILLE DE SERVICE</h1>
+        <div class="doc-meta">
+          ${line('Production / Projet')}${line('Date')}${line('Journée n°')}
+          ${line('Lieu et adresse')}${line('Convocation générale')}${line('Contact et téléphone')}
+        </div>
+        <h2>Programme de la journée</h2>
+        ${table(['Horaire', 'Activité / Scène', 'Lieu', 'Observations'], 6)}
+        <h2>Équipe et comédiens</h2>
+        ${table(['Nom et prénom', 'Fonction / Rôle', 'Convocation'], 5)}
+        <h2>Consignes et notes</h2>
+        ${line('', 9)}${line('', 9)}${line('', 9)}
+      </div>`;
+    }
     function refresh() {
       const preview = document.getElementById('servicePreview');
       preview.dataset.orientation = prefs().orientation;
@@ -238,6 +259,7 @@
       if (!target) return;
       const {serviceAction: action, key, index, column} = target.dataset;
       if (['newDay','duplicateDay','deleteDay'].includes(action)) return changeDay(action);
+      if (action === 'blankSimple') return hooks.printBlank(blankServiceMarkup());
       if (['print','pdf'].includes(action)) return print(documentMarkup(), prefs().orientation);
       if (['import','export','reset'].includes(action)) return hooks[action]();
       if (action === 'save') return notify(save() ? 'Projet sauvegardé.' : 'La sauvegarde locale a échoué. Vous pouvez exporter le projet.');
