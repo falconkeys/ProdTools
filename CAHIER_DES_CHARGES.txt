@@ -1,0 +1,9 @@
+FALCON KEYS — Production Tools
+
+Générateurs de feuilles de scripte et de service. Formulaires partagés, équipes et planning dynamiques, colonnes personnalisables, aperçu direct, A4 portrait/paysage, impression PDF, import/export JSON et sauvegarde locale.
+
+Architecture : HTML/CSS/JS, ressources locales, chemins relatifs, CSS partagé, interface responsive, thème Cinema Gold anthracite et or, navigation inférieure. Données de projet locales, import/export, aucune dépendance réseau obligatoire. Documents imprimables sur fond blanc.
+
+Validation : navigation, formulaires, persistance, import/export, fonctionnement hors ligne, responsive, impression et non-régression. Distinguer tests réels et inspection du code. Livrer ZIP autonome, documentation et exemples fictifs. Ne publier aucune donnée personnelle ni secret.
+
+Statut : spécification initiale, développement non validé.
