@@ -87,5 +87,5 @@ PRÉCISION DE LOCALISATION — 04/12/2026
 MAJ FEUILLE SIMPLE DE SCRIPTE — 04/12/2026
 Maquette validée par Guillaume. Développement réalisé dans le seul module Feuille de scripte : ajout du préréglage « Feuille simple · A4 paysage », grille manuscrite de 10 lignes, repères scène/INT.-EXT./jour-nuit/décor et colonnes plan, prise, durée, action/dialogue, raccords et observations, « À garder ». Les préréglages avancés restent présents. Guide de grille mis à jour.
 Fichiers modifiés : Pages/Feuille de scripte/index.html, Pages/Feuille de scripte/Guide_grille_de_scripte.txt, Pages/Feuille de scripte/Guide_grille_de_scripte.pdf, assets/js/script-page.js, assets/css/app.css.
-État vérifiable : implémentation présente dans les fichiers dédiés et dans le ZIP mis à jour sur Drive. Sources synchronisées sur GitHub main (commit dc7763722d746ba9882354150f169035809ca11e). Aucun test fonctionnel ou navigateur n’a été lancé pour cette modification ; ne pas la compter comme validée.
+État vérifiable : implémentation présente dans les fichiers dédiés et dans le ZIP mis à jour sur Drive. Sources synchronisées sur GitHub main (commit b5e12ed2b0186e846ef7bfdd2cfdb60a8ec7bd25). Aucun test fonctionnel ou navigateur n’a été lancé pour cette modification ; ne pas la compter comme validée.
 Prochaine action : recette navigateur et impression de la nouvelle feuille simple.
