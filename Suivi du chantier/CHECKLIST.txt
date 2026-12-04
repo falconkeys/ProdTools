@@ -1,0 +1,120 @@
+FALCON KEYS — PRODUCTION TOOLS — CHECKLIST V1
+Légende : [ ] à faire | [R] réalisé | [S] contrôle statique réussi | [H] harnais DOM simulé réussi | [V] test réel réussi | [U] confirmation utilisateur globale | [E] échec.
+Seuls les [V] comptent dans le taux de validation. 32 critères, poids égal. Les [R] mesurent le code inspecté ; les [H] les assertions exécutées avec DOM simulé ; seuls [V] mesurent une validation fonctionnelle réelle en navigateur.
+
+Accueil et navigation — 0/4
+[R] Accueil index.html avec liens vers les deux pages HTML dédiées.
+[R] Pages générateur distinctes ajoutées. Retour depuis l’interface commune à confirmer au navigateur.
+[R] Charte Cinema Gold et mise en page responsive.
+[R] Ressources locales sans connexion réseau.
+
+Profil et données communes — 0/4
+[R] Champs communs, profil permanent et import de logo local ajoutés.
+[R] Données communes reprises entre générateurs.
+[R] Sauvegarde locale implémentée, relance à tester.
+[R] Nouveau projet et réinitialisation avec confirmation implémentés.
+
+Feuille de scripte — 0/7
+[R] Champs facultatifs ajoutés : titre, société, producteur, réalisateur, directeur photo, scripte, date, journée/total, lieu, caméra et logo.
+[R] 12 colonnes principales et 15 techniques ; sélection individuelle/totale/nulle, réorganisation et largeur proportionnelle.
+[R] Préréglages simplifié/standard/technique/personnalisé ; 10/15/20/25/personnalisé lignes, nombre de pages, portrait/paysage, logo on/off.
+[R] Numérotation affichée, en-tête et titres répétés selon options.
+[R] Lignes laissées vides pour écriture manuscrite ; bouton feuille vierge masque l’en-tête sans effacer le profil commun.
+[R] Aperçu redessiné lors des modifications (à tester en navigateur).
+[R] Actions générer, PDF/impression et réinitialisation présentes (impression réelle à tester).
+
+Feuille de service — 0/7
+[R] Informations générales, horaires, contacts, transport, stationnement, repas et consignes complémentaires.
+[R] Équipe technique : ajout, saisie, suppression et réorganisation.
+[R] Équipe artistique : ajout, saisie, suppression et réorganisation.
+[R] Programme : ajout, saisie, suppression et réorganisation.
+[R] Informations complémentaires ; rubriques vides masquées dans le document.
+[R] Prévisualisation et génération imprimable de la feuille de service.
+[R] Génération du rapport de scripte à partir des informations de production partagées.
+
+Impression et aperçu — 0/4
+[R] Aperçu avant impression et choix A4 portrait/paysage.
+[R] CSS impression masque interface et formulaire.
+[R] Pagination et en-têtes répétés configurés en CSS. Marges et absence de débordement à vérifier visuellement.
+[ ] Test d'impression multipage, champs vides et nom de fichier.
+
+Persistance, transport et hors ligne — 0/4
+[R] Export JSON du projet.
+[R] Import JSON, normalisation des sections manquantes et restauration. Fidélité complète à vérifier au navigateur.
+[R] Logo et données présents dans l’objet exporté JSON.
+[ ] Vérification hors ligne et navigation sans erreurs.
+
+Livraison et documentation — 0/2
+[ ] ZIP autonome extrait et ouvert avec succès.
+[R] README, guide utilisateur TXT/PDF, exemple JSON et rapports de suivi disponibles.
+
+
+ANNEXE RAPPORT DE SCRIPTE — ÉTAT DE CE JALON
+[R] 12 colonnes principales et 15 techniques proposées.
+[R] Colonnes techniques désactivées par défaut, quatre préréglages, sélection totale/nulle, largeur et ordre configurables, restauration.
+[R] 10/15/20/25 ou personnalisé, pages multiples, orientation, logo on/off, répétition réglable.
+[R] Feuille vierge sans effacer le profil commun.
+[S] `node --check` app.js + script-page.js réussi ; HTML de l’index et de la page scripte parsé sans erreur. Aucun test fonctionnel réel.
+[ ] Tests fonctionnels des cases, préréglages, import, sauvegarde, aperçu, impression et multipages.
+[ ] Non-régression et contrôle des débordements en navigateur.
+
+
+JALON DÉTAILLÉ DU 04/12/2026 — FEUILLE DE SCRIPTE
+[R] Informations d’en-tête complètes et communes réutilisées, y compris directeur de la photographie.
+[R] Deux groupes de colonnes, avec colonnes techniques désactivées par défaut.
+[R] Quatre préréglages modifiables, cases, sélection globale, réorganisation, largeurs et restauration.
+[R] Formats, lignes/pages, logo, répétition de l’en-tête et des titres, aperçu, impression/PDF, nouvelle feuille vierge et reset.
+[S] Syntaxe JS valide et documents HTML analysables.
+[ ] Interaction réelle des cases et des préréglages.
+[ ] Test ordre et sauvegarde des largeurs/préférences après rechargement.
+[ ] Test de reprise des données service/paramètres, y compris logo.
+[ ] Contrôle visuel portrait/paysage, pages multiples, répétitions, lisibilité et débordements imprimés.
+[ ] Non-régression accueil, profil, service, JSON et hors ligne.
+
+[R] Correction du démarrage avec nombre de lignes personnalisé ; commande « Personnalisée » prise en compte.
+[R] Feuille dédiée : barre de navigation, formulaire et étiquette d’aperçu masqués à l’impression.
+[S] Après ces corrections, `node --check` sur les deux JS et parse HTML index/rapport réussis.
+
+
+RECALCUL APRÈS INSPECTION — 04/12/2026
+Réalisé : 29/32 critères (90,6 %) selon les critères regroupés de la checklist. Validé au navigateur : 0/32 (0 %). Les 15 assertions du harnais DOM simulé sont consignées séparément et ne comptent pas comme validation navigateur.
+[H] Feuille de service : ajout, saisie, aperçu, réorganisation, suppression et import JSON — 6 assertions réussies.
+[H] Rapport de scripte : préréglage, cases, ordre, alerte, orientation, lignes personnalisées, pagination, aperçu et sauvegarde — 9 assertions réussies.
+[ ] ZIP autonome, guide utilisateur et exemples restent à produire.
+[ ] Recette navigateur et impression réelle restent à exécuter.
+
+[R] Page de service dédiée : chemin CSS corrigé vers la feuille locale Pages/assets/css/pages.css.
+[S] Fichier JSON d’exemple parsé ; PDF guide vérifié (A4, 1 page, texte extrait) ; chemins CSS/JS locaux des pages d’entrée vérifiés.
+[ ] ZIP autonome à créer et contrôler après extraction.
+
+[R] ZIP de prévalidation généré ; intégrité ZIP et extraction testées, structure et chemins locaux valides.
+[ ] Ouverture de l’archive extraite dans un navigateur et contrôle d’impression réel.
+[S] Global index routing vers les deux pages dédiées vérifié ; retour vers le global index vérifié en chemins relatifs.
+
+[H] Rapport de scripte après finitions : 22 assertions réussies, dont largeur sans reconstruction des commandes, restauration complète, feuille vierge sans métadonnées et réactivation de l’en-tête par préréglage.
+[ ] Test réel dans un navigateur : local HTTP inaccessible depuis le navigateur cloud et binaire Chromium absent.
+
+[S] Vérification finale : 8 pages HTML analysées, liens locaux valides, exemple JSON valide, licence MIT présente ; ZIP intègre et extraction complète avec livrables requis présents.
+[H] Harnais de logique : 28 assertions réussies (6 feuille de service/import, 22 rapport de scripte).
+[V] Toujours 0/32 validation navigateur ; aucun rendu visuel ou impression réelle testé.
+
+[U] Guillaume confirme que « dans le Drive tout marche » ; validation manuelle globale positive. Les scénarios n’étant pas détaillés, aucun critère individuel supplémentaire n’est compté en [V].
+
+RECETTE SCRIPTE CHROMIUM — 7/7
+[V] En-tête facultatif et logo importé, partage de l’en-tête depuis le service.
+[V] Douze colonnes principales, quinze techniques, sélection, ordre et largeur.
+[V] Quatre préréglages, réglage personnalisé, orientations et visibilité du logo.
+[V] Numérotation, deux pages et répétition configurée de l’en-tête et des titres.
+[V] Feuille vierge et profil conservé.
+[V] Aperçu actualisé et préférences restaurées après rechargement.
+[V] Génération, PDF portrait/paysage et réinitialisation testés dans Chromium.
+[ ] Recette native Safari/macOS et Windows, dialogues d’impression système.
+
+ARBORESCENCE ET GUIDE — 04/12/2026
+[V] Accueil racine, modules, navigation et retours.
+[V] Ressources relatives, CSS, scripts et logos.
+[V] Guide A4, 22 chapitres, 10 pages et trois captures réelles.
+[V] Guide placé à la racine et inclus dans le ZIP.
+[V] Archive extraite et déplacée, recette hors ligne dans Chromium.
+[V] Non-régression ciblée : JSON, nouvelle journée, transfert et pagination A4.
+[ ] Safari, Windows et clé USB physique.

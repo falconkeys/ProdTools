@@ -9,7 +9,7 @@ ORGANISATION
 - Pages/Feuille de scripte/index.html : générateur autonome de rapport de scripte.
 - Pages/Feuille de scripte/Guide_grille_de_scripte.pdf et .txt : guide dédié au générateur.
 - Pages/Feuille de service/index.html : accès autonome au générateur de feuille de service.
-- Pages/app.html : application avec paramètres de production et feuille de service.
+- app.html : application avec paramètres de production et feuille de service.
 - assets/css/app.css : styles communs et impression.
 - assets/js/app.js : fonctions partagées, feuille de service, sauvegarde/import/export JSON.
 - assets/js/script-page.js : options du rapport de scripte.
@@ -28,3 +28,5 @@ Les fonctions principales des deux générateurs sont implémentées à l'inspec
 
 V1
 Le périmètre reste limité à la feuille de scripte et à la feuille de service. La licence du dépôt est MIT.
+
+GUIDE_UTILISATEUR.pdf se trouve à la racine et doit être inclus dans chaque ZIP de distribution.

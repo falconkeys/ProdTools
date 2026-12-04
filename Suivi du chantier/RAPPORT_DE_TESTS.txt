@@ -1,0 +1,58 @@
+RAPPORT DE TESTS — PRODUCTION TOOLS
+04/12/2026 — Étape 1
+
+Contrôle d'accès au dossier Drive Falcon Keys - Production Tools : réussi. Lecture du prompt projet : réussie.
+Node --check assets/js/app.js : réussi.
+Parse HTML : réussi, 28 identifiants uniques, 2 références de ressources locales présentes.
+Test navigateur Playwright : non exécuté jusqu'à l'application. Échec au lancement du navigateur, car /usr/bin/chromium référence /usr/lib/chromium/chromium absent.
+Navigation, saisies, lignes dynamiques, stockage local, import/export et impression : non testés de façon interactive.
+
+Contrôle après ajout du logo : node --check assets/js/app.js réussi. Import, stockage, rendu et impression du logo non testés dans le navigateur.
+
+Série suivante : node --check réussi après ajout du réglage de largeur des colonnes. Parse HTML réussi. Aucun test visuel ou impression.
+
+Contrôle étape orientation feuille de service : node --check réussi. Choix de format, aperçu et impression réelle non testés.
+
+Contrôle impression : node --check réussi après ajout du titre et des compteurs de pagination CSS. Aucun aperçu d’impression réel disponible.
+
+Rapport de scripte autonome : node --check script-page.js réussi. Champs, colonnes, stockage, aperçu et impression non testés dans le navigateur.
+
+Revue cahier des charges rapport de scripte : champs communs identifiés, logo ajouté. Bouton feuille vierge ajusté pour ne pas effacer le profil global. node --check réussi. Test navigateur non effectué.
+
+
+04/12/2026 — Jalon générateur de scripte
+Réussis : `node --check assets/js/app.js`; `node --check assets/js/script-page.js`; parse HTML de l’index et de la page scripte.
+Non exécutés : clics de cases et préréglages, sauvegarde après rechargement, import depuis feuille de service, rendu aperçu interactif, orientation/pagination en navigateur, contrôle de débordements à l’impression et non-régression. Navigateur Chromium absent dans l’environnement. Aucun critère fonctionnel de ce jalon ne passe en [V].
+
+Dernière vérification statique après correction des réglages de lignes et du CSS d’impression : syntaxe JS et parse HTML réussis. Le rendu d’impression n’a pas été exécuté dans un navigateur.
+
+04/12/2026 — Tests en harnais JavaScript (DOM simulé) : 6 assertions réussies pour les lignes de service et l’import JSON ; 9 assertions réussies sur le rapport (colonnes, préréglages, ordre, alerte, orientation, pages, sauvegarde et aperçu HTML). Total 15/15. Ces tests vérifient la logique JS et le HTML produit, pas le rendu d’un vrai navigateur. Chromium reste indisponible.
+
+04/12/2026 — Continuation : 15/15 assertions en harnais JS DOM simulé (6 service, 9 rapport) ; JSON exemple valide ; guide PDF A4 d’une page généré et texte extrait ; liens CSS/JS locaux des pages d’entrée contrôlés. Aucun test visuel ou impression navigateur.
+
+04/12/2026 — ZIP de prévalidation : `unzip -t` sans erreur ; extraction réussie ; structure, présence de LICENSE/guide/exemple et chemins CSS/JS vérifiés ; JSON démo valide. Le navigateur ne démarre toujours pas, donc l’ouverture de l’interface et le contrôle visuel d’impression restent à faire.
+
+04/12/2026 — Harnais DOM simulé actualisé après finition : 22 assertions rapport de scripte réussies ; 6 assertions feuille de service/import JSON réussies ; total 28. Le navigateur cloud ne rejoint pas localhost (ERR_CONNECTION_REFUSED) et le binaire Chromium manque. Aucun test d’interface réelle/impression.
+
+
+Vérification finale après finition
+- Syntaxe JS : app.js et script-page.js réussis.
+- 8 pages HTML analysées ; références locales présentes.
+- Exemple JSON valide ; licence MIT présente.
+- Archive ZIP : intégrité réussie, extraction réussie, structure et fichiers attendus présents.
+- Harnais DOM simulé : 28 assertions réussies.
+- Non exécuté : interface graphique réelle, hors-ligne dans un navigateur, impression et aperçu PDF.
+
+
+Confirmation utilisateur — 04/12/2026
+Guillaume a confirmé que tout fonctionne dans la version Drive. Résultat enregistré comme validation manuelle globale positive, sans attribution à des scénarios individuels non précisés. Les 28 assertions du harnais restent séparées de ce retour.
+
+04/12/2026 — Chromium 158 hors ligne sous Linux, file://. Scripte : 11 champs et logo, configurations, largeurs, réorganisation, rechargement, feuille vierge et réinitialisation. Les deux commandes d’impression alimentent Chromium. PDF portrait et paysage de 2 pages à 25 lignes, numérotation 1 / 2 et 2 / 2, titres et en-têtes contrôlés. Première page paysage contrôlée visuellement. Service : suite de non-régression réussie, y compris lieu et caméra transférés et PDF de 100 lignes. Les résultats ci-dessus remplacent les anciennnes mentions d’indisponibilité du navigateur pour ces scénarios. Dialogue natif macOS/Windows hors de cette recette.
+
+RECETTE DU GUIDE ET DE L’ARCHIVE — 04/12/2026
+Chromium sous Linux, ouvert en file:// dans un dossier extrait déplacé (espaces et accent), contexte hors ligne.
+25 références HTML locales contrôlées. Aucun chargement externe dans le parcours. Logo FK visible et logo de production importé puis transféré.
+Accueil, paramètres, feuille de service, scripte complète, retours, import/export JSON, création/sélection de journée et en-tête transféré. Le lien PDF fournit les octets attendus dans Chromium headless.
+Rendu A4 des générateurs via moteur Chromium. Régression détectée puis corrigée : largeur des colonnes du préréglage Technique après import JSON ancien. Deux pages demandées, deux pages PDF obtenues après correction.
+Guide : dix pages A4 rendues et inspectées sur planche, numérotation, 20 liens du sommaire, trois captures et texte dans les marges.
+Périmètre restant : Safari, Windows, clé USB physique et impression sur papier.

@@ -1,0 +1,28 @@
+FALCON KEYS — PRODUCTION TOOLS
+Guide utilisateur — version de travail
+
+1. OUVRIR L'APPLICATION
+Ouvrez index.html depuis le dossier du projet. Les ressources doivent rester à leur emplacement relatif. Aucun accès Internet n'est requis pour les fonctions de base.
+
+2. RENSEIGNER LE PROFIL DE PRODUCTION
+Depuis l'accueil, ouvrez « Paramètres de production ». Complétez les informations disponibles et importez éventuellement un logo. Ces champs sont facultatifs. Les informations sont enregistrées localement dans le navigateur utilisé.
+
+3. CRÉER UNE FEUILLE DE SERVICE
+Ouvrez « Feuille de service ». Complétez les adresses, horaires, contacts, transport, stationnement, repas et consignes. Utilisez le bouton + pour ajouter une personne ou une séquence. Modifiez les champs directement dans les lignes ; les flèches changent leur ordre et la croix retire une ligne. Les rubriques sans contenu sont omises du document final.
+
+4. PRÉPARER LE RAPPORT DE SCRIPTE
+Ouvrez « Rapport de scripte ». Les informations de production partagées apparaissent dans l'en-tête. Le tableau reste vierge pour être rempli à la main. Choisissez un préréglage ou personnalisez les colonnes ; les colonnes techniques sont facultatives. Les flèches réorganisent les colonnes. Les champs de largeur déterminent leur importance relative dans la surface imprimable. Un avertissement apparaît si le nombre de colonnes risque de réduire la lisibilité.
+
+Choisissez le format A4, le nombre de lignes par page et le nombre de pages. Vous pouvez afficher ou masquer le logo, et régler la répétition de l'en-tête et des titres. « Créer une feuille vierge » masque l'en-tête du rapport sans effacer le profil commun. « Réinitialiser » remet à zéro les préférences et champs propres au rapport, après confirmation.
+
+5. ENREGISTRER, EXPORTER ET TRANSFÉRER
+Les modifications sont conservées automatiquement dans le stockage local du navigateur. Avant de changer d'ordinateur ou de navigateur, exportez le projet au format JSON. Sur l'autre appareil, ouvrez l'application puis importez ce fichier. Le logo et les données du projet suivent l'export. Conservez une copie de sauvegarde du fichier JSON.
+
+6. IMPRIMER OU ENREGISTRER EN PDF
+Utilisez le bouton de génération ou d'impression dans le générateur. Dans la boîte d'impression, contrôlez l'orientation, le format A4, les marges et l'échelle. Pour un PDF, choisissez « Enregistrer au format PDF ». Vérifiez l'aperçu du navigateur avant de lancer l'impression.
+
+7. DONNÉES ET CONFIDENTIALITÉ
+Les données saisies restent dans le stockage local du navigateur, sauf export volontaire du projet JSON. Ne partagez pas un JSON contenant des coordonnées ou informations de tournage sans vérifier son contenu.
+
+8. ÉTAT DE VALIDATION
+Le projet est en cours de développement. Les parcours principaux ont été inspectés et la logique JavaScript a été exercée par des tests avec DOM simulé. Le rendu réel dans un navigateur, la compatibilité hors ligne sur plusieurs systèmes et l'impression finale restent à vérifier. Signalez tout décalage d'impression dans Suivi du chantier/PROBLEMES_CONNUS.txt.

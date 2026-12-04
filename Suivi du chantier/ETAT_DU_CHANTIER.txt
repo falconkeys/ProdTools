@@ -1,0 +1,82 @@
+FALCON KEYS — PRODUCTION TOOLS
+État au 04/12/2026 — lancement
+
+Avancement réalisé à l’inspection : [█████████░] 90,6 % — 29/32 critères implémentés.
+Validation navigateur observée par l’agent : non exécutée ici. Confirmation utilisateur : le fonctionnement de la version Drive est déclaré positif ; scénarios non détaillés. Contrôles en harnais JS simulé : 28 assertions réussies.
+
+Modules — réalisé / tests navigateur observés par l’agent
+Accueil et navigation 4/4 réalisés ; 0/4 testés
+Profil de production et données communes 4/4 réalisés ; 0/4 testés
+Feuille de scripte 7/7 réalisées ; 0/7 testés
+Feuille de service 7/7 réalisées ; 0/7 testés
+Impression et aperçu 3/4 réalisés ; 0/4 testés
+Persistance, JSON et hors ligne 3/4 réalisés ; 0/4 testés
+Livraison et documentation 1/2 réalisé ; 0/2 testé
+
+Étape en cours : poursuivre les critères restants du cahier général à partir de la version Drive confirmée fonctionnelle.
+Fichiers créés/modifiés : assets/js/app.js, pages scripte/service, README.txt, Documentation/Guide_utilisateur.txt, Documentation/Guide_utilisateur.pdf, Exemples/projet_demo.json et suivi.
+Fonctions réalisées : socle de l’application et feuille de service déjà présents. Pour la page dédiée de scripte : champs d’en-tête, 12 colonnes principales, 15 colonnes techniques désactivées par défaut, quatre préréglages, cases de sélection, tout sélectionner/désélectionner, ordre, largeurs proportionnelles, alerte de lisibilité, préférences locales, pagination, format A4, logo, répétition en-tête/titres et feuille vierge. Données de production communes réutilisées.
+Tests effectués : syntaxe JS réussie ; 8 HTML analysés et liens locaux valides ; deux harnais DOM simulés ont passé 28 assertions (6 service/import, 22 scripte). Guillaume confirme que tout fonctionne dans la version Drive ; la liste précise des scénarios n’a pas été détaillée.
+Anomalies : aucune anomalie de fonctionnement signalée par l’utilisateur sur la version Drive. Le navigateur de cet environnement reste indisponible pour une contre-vérification indépendante.
+Corrections : import JSON normalisé ; champ de largeur ne réinitialise plus le panneau à chaque frappe ; restauration des réglages par défaut complète ; préréglage réactive l’en-tête après une feuille vierge.
+Prochaine action : poursuivre le cahier général et consigner les scénarios spécifiques si une validation détaillée est nécessaire ; finaliser les critères de livraison restants.
+Blocage : le binaire Chromium manque ; les tests en navigateur restent impossibles dans cet environnement.
+
+04/12/2026 — Ajout du choix A4 portrait/paysage au générateur de feuille de service et transmission à la commande d’impression. Contrôle node --check réussi. Test navigateur et résultat imprimé non vérifiés.
+
+04/12/2026 — Impression : titre de document proposé à partir du projet et du type de feuille. Pagination CSS ajoutée en pied de page avec compteurs page/pages. node --check réussi. Rendu réel navigateur non vérifié.
+
+04/12/2026 — Début du générateur de rapport de scripte : page autonome créée dans Pages/Feuille de scripte/index.html et script-page.js. Formulaire commun, colonnes, ordre/largeurs, lignes et orientation A4 raccordés à aperçu/impression. Syntaxe JS valide. Test navigateur non effectué.
+
+04/12/2026 — Complément après revue des champs du rapport : ajout de l’import et de l’affichage du logo de production sur la page dédiée. Correction du bouton feuille vierge pour conserver le profil commun du projet. Syntaxe JS valide, test navigateur non effectué.
+
+04/12/2026 — Champs du rapport explicités dans le formulaire : titre, société, producteur, réalisateur, scripte, date, numéro de journée, total de journées, lieu et caméra. Les deux valeurs de journée sont numériques. node --check réussi.
+
+04/12/2026 — Révision du rapport de scripte selon la demande détaillée : 12 colonnes principales, 15 techniques (inactives par défaut), quatre préréglages, largeur proportionnelle, sélection globale, avertissement de lisibilité, configuration sauvegardée, multi-pages, répétition en-tête/titres, feuille totalement vierge. Scripts syntaxiquement valides. Tests navigateur demandés mais indisponibles dans cet environnement. Synchronisé dans GitHub main (8 fichiers ajoutés) et préparation mise à jour Drive.
+
+
+BILAN DU JALON SCRIPTE — 04/12/2026
+Avancement global recalculé après inspection des sources présentes : 29/32 critères réalisés (90,6 %) ; 0/32 validés en navigateur (0 %). Le rapport de scripte répond aux sous-exigences du jalon à l’inspection, sans validation visuelle.
+Module rapport de scripte : 100 % des exigences décrites dans le jalon sont implémentées à l’inspection du code ; 0 % validé par test interactif ou impression réelle.
+Fichiers modifiés : Pages/Feuille de scripte/index.html, assets/js/script-page.js, assets/css/app.css, CAHIER_DES_CHARGES.txt et suivi du chantier.
+Vérifications statiques de cette reprise : node --check app.js et script-page.js : réussis ; parse HTML index et page de scripte : réussi. Ces contrôles ne valident pas le comportement dans le navigateur.
+Synchronisation : sources dédiées, CSS et suivi remplacés dans Drive ; scripts dédiés synchronisés sur GitHub main.
+Blocage : Chromium référencé mais binaire absent, donc pas de recette navigateur ni impression réelle.
+
+Correction de dernière revue : initialisation du sélecteur pour un nombre de lignes personnalisé, action du préréglage personnalisé et masquage des commandes à l’impression ajoutés. Contrôles de syntaxe et HTML relancés avec succès. Les tests fonctionnels restent non exécutés.
+
+
+REPRISE ET AUDIT FEUILLE DE SERVICE — 04/12/2026
+Les formulaires de service, les trois listes dynamiques, ajout/modification/suppression/réorganisation, masquage des rubriques vides et génération des deux documents sont présents à l’inspection du code. Import JSON rendu tolérant aux sections manquantes et vérifié par harnais simulé.
+Tests en harnais JS simulant le DOM : service 6 assertions, rapport de scripte 9 assertions, toutes réussies. Résultat distinct des tests navigateur, encore indisponibles.
+
+
+CONTINUATION DU 04/12/2026
+Audit général : normalisation de l’import JSON ajoutée pour restaurer des projets partiels ; feuille de service inspectée (7/7 groupes fonctionnels présents). Mauvais chemin relatif du CSS de navigation repéré et corrigé sur les deux pages dédiées. README actualisé, guide utilisateur TXT/PDF créé, exemple JSON fictif créé. PDF : une page A4, contenu extrait et contrôlé. Exemple JSON analysé sans erreur. Vérification des quatre pages HTML et des chemins locaux CSS/JS effectuée.
+Avancement réalisé révisé : 29/32 (90,6 %) ; validation navigateur 0/32. Harnes JS DOM simulé : 15/15 assertions réussies.
+
+Dernier jalon de reprise : création du guide utilisateur PDF/TXT, exemple JSON fictif et archive ZIP de prévalidation. ZIP testé (intégrité, extraction, structure et chemins locaux). L’ouverture dans un navigateur n’est pas validée car Chromium manque. Les pages globales routent vers les deux pages dédiées ; chemins de navigation et CSS vérifiés.
+
+État des livrables : source sur GitHub main ; fichiers de suivi et code mis à jour dans Drive ; guide et exemple ajoutés dans Drive ; ZIP de prévalidation prêt. Licence MIT incluse. Aucune donnée personnelle de tournage.
+
+
+FINITIONS APRÈS REPRISE — 04/12/2026
+Rapport de scripte : le réglage de largeur ne reconstruit plus les cases à chaque frappe ; remise à zéro restaurant aussi la répétition de l’en-tête, les titres, le logo, les pages et le format ; préréglage réactive l’en-tête ; feuille vierge ne montre plus le libellé de journée. Harnais DOM simulé rapport : 22 assertions réussies. Total des deux harnais : 28 assertions réussies.
+Tentative de recette navigateur : localhost inaccessible depuis le navigateur cloud (ERR_CONNECTION_REFUSED) et binaire Chromium local absent. Aucun test navigateur n’est validé.
+
+VÉRIFICATION FINALE DE CE JALON — 04/12/2026
+Après les derniers correctifs : node --check app.js/script-page.js réussi ; 8 fichiers HTML parsés et références locales valides ; projet JSON valide ; licence MIT présente ; ZIP valide, extrait et livrables requis présents. Harnais simulés : 28 assertions réussies. Toujours 0 test dans un navigateur réel.
+
+
+CONFIRMATION UTILISATEUR — 04/12/2026
+Guillaume indique : « Dans le Drive tout marche ». Ce retour est consigné comme une validation manuelle globale positive de la version Drive. Aucun scénario précis n’étant listé, il n’est pas ventilé en critères [V] individuels ni converti en pourcentage de tests.
+
+REPRISE DE LA RECETTE — 04/12/2026
+Scripte : [██████████] 7/7 critères de la grille du module vérifiés dans Chromium hors ligne. Feuille de service : 19/19 familles du jalon détaillé rejouées avec succès, transfert compris. Ces scores portent sur leurs grilles respectives. La recette native et le taux global sur 32 critères restent à établir.
+Fichier modifié : assets/js/script-page.js. Transfert de l’en-tête rétabli. Pagination A4 et rendu d’impression corrigés. Commit 5b121d8bd73d998a30173461d94d6cbf936b4b0c.
+
+RECETTE ARBORESCENCE ET GUIDE — 04/12/2026
+Développement du jalon : navigation, guide, compatibilité des anciennes largeurs et distribution réalisés.
+Comparaison de départ : fichiers applicatifs de GitHub main et du ZIP Drive identiques.
+Le dossier Pages de Drive contient aussi des points d’entrée secondaires et des guides par module. Les guides spécialisés sont conservés dans la distribution. Les raccourcis supplémentaires ne sont pas utilisés par l’accueil principal.
+Authentification et publication suivies séparément de la recette. Aucune validation native multi-OS ni clé USB physique.
