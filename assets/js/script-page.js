@@ -75,7 +75,9 @@
       const pageContext=config.simpleSheet&&(page===0||config.repeatHeader)?context:'';
       return `<section class="report-page ${config.orientation}" style="--row-height:${Math.min(config.simpleSheet?12.5:9,(config.orientation==='landscape'?128:202)/perPage)}mm">${pageHeader}${pageContext}<table><colgroup>${colgroup}</colgroup>${config.repeatTitles||page===0?`<thead><tr>${heads}</tr></thead>`:''}<tbody>${Array.from({length:perPage},()=>`<tr>${cols.map(()=>'<td class="empty-cell">&nbsp;</td>').join('')}</tr>`).join('')}</tbody></table><footer class="report-page-number">${page+1} / ${pages}</footer></section>`;
     }).join('');
-    document.querySelector('#preview').innerHTML=html;
+    const preview=document.querySelector('#preview');
+    preview.innerHTML=html;
+    preview.classList.toggle('landscape-preview',config.orientation==='landscape');
     const limit=config.orientation==='portrait'?9:15;
     document.querySelector('#columnWarning').textContent=config.columns.length>limit?`Attention : ${config.columns.length} colonnes risquent de rendre la feuille illisible en A4 ${config.orientation==='portrait'?'portrait':'paysage'}. Essayez le paysage ou un préréglage plus simple.`:'';
   }
