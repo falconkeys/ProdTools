@@ -1,0 +1,37 @@
+FALCON KEYS — PRODUCTION TOOLS
+GUIDE DE LA GRILLE DE SCRIPTE
+
+Ouvrir « Pages/Feuille de scripte/index.html » depuis l’accueil général. La page s’utilise hors ligne avec les fichiers locaux du projet.
+
+1. PRÉPARER L’EN-TÊTE
+Les champs d’en-tête sont facultatifs : logo, titre, société, producteur, réalisateur, directeur de la photographie, scripte, date, numéro et total de journées, lieu et caméra. Les informations communes déjà enregistrées sur l’appareil sont reprises automatiquement. Le logo se charge depuis un fichier image local de 2 Mo maximum.
+
+2. CHOISIR UNE CONFIGURATION
+Quatre préréglages sont disponibles :
+- Simplifiée : séquence, plan, prise, qualité, prise retenue, observations.
+- Standard : colonnes principales, dont timecode, durée, caméra, optique, valeur de plan et raccords.
+- Technique : caméra, optique, fichiers, carte, cadence, diaphragme, ISO, shutter, filtre ND et balance des blancs.
+- Personnalisée : sélection libre.
+
+Un préréglage reste modifiable. Les colonnes techniques sont décochées par défaut. Utilisez les cases pour ajouter ou retirer chaque colonne. « Tout sélectionner » et « Tout désélectionner » agissent sur les colonnes principales et techniques. « Configuration par défaut » rétablit le préréglage standard et les réglages d’impression initiaux.
+
+3. ORDONNER ET DIMENSIONNER LES COLONNES
+Les flèches déplacent une colonne vers le haut ou vers le bas. La valeur de largeur règle son poids relatif dans la surface imprimable : une valeur plus grande réserve davantage de place à cette colonne. Les largeurs sont ensuite adaptées automatiquement à la largeur de la page. Les raccords, observations et commentaires disposent d’une largeur par défaut supérieure.
+
+En A4 portrait, un grand nombre de colonnes peut rendre le tableau difficile à lire. Un avertissement apparaît lorsque la sélection dépasse le seuil prévu. Essayez le paysage ou un préréglage plus simple.
+
+4. RÉGLER LE DOCUMENT
+Choisissez le format A4 portrait ou paysage, puis 10, 15, 20, 25 lignes par page ou un nombre personnalisé. Indiquez également le nombre de pages souhaité. Cochez ou décochez l’affichage du logo, la répétition de l’en-tête et la répétition des titres de colonnes.
+
+L’aperçu se met à jour lorsque vous changez les paramètres. Les préférences sont enregistrées automatiquement sur l’appareil et dans le navigateur utilisés.
+
+5. PRODUIRE UNE FEUILLE VIERGE
+Les lignes du tableau restent toujours vides pour permettre une écriture manuscrite pendant le tournage. « Créer une feuille vierge » masque les informations de l’en-tête pour produire une grille sans identité de production. Le profil commun de production n’est pas effacé.
+
+6. IMPRIMER OU ENREGISTRER EN PDF
+Utilisez « Imprimer » ou « Générer le PDF ». Dans la boîte d’impression, vérifiez l’orientation A4, l’échelle et les marges. Pour créer un PDF, choisissez « Enregistrer au format PDF ». Contrôlez l’aperçu avant de valider.
+
+7. DONNÉES ET RÉINITIALISATION
+Les réglages sont conservés dans le stockage local du navigateur. Pour transférer le projet sur un autre ordinateur, exportez les données du projet en JSON depuis les paramètres de production, puis importez ce fichier sur l’autre appareil. « Réinitialiser » remet à zéro les champs et préférences propres à la grille après confirmation ; les informations communes sont conservées.
+
+Les champs des lignes étant volontairement vierges, aucun renseignement réel de tournage n’est enregistré dans la grille générée.
