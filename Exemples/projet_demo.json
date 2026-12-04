@@ -1,0 +1,54 @@
+{
+  "format": "falcon-keys-production-tools",
+  "version": 1,
+  "common": {
+    "title": "Film démo — projet exemple",
+    "company": "Société exemple",
+    "producer": "Producteur exemple",
+    "director": "Réalisation exemple",
+    "date": "2026-12-04",
+    "day": "1",
+    "daysTotal": "2",
+    "location": "Décor exemple",
+    "logoName": ""
+  },
+  "script": {
+    "script": "Scripte exemple",
+    "camera": "Caméra exemple",
+    "rows": 12,
+    "orientation": "portrait",
+    "columns": ["sequence", "shot", "take", "timecode", "duration", "camera", "lens", "size", "quality", "selected", "continuity", "notes"],
+    "widths": {"sequence": 8.33, "shot": 8.33, "take": 8.33, "timecode": 8.33, "duration": 8.33, "camera": 8.33, "lens": 8.33, "size": 8.33, "quality": 8.33, "selected": 8.33, "continuity": 8.33, "notes": 8.37}
+  },
+  "service": {
+    "fields": {
+      "address": "Adresse exemple, Paris",
+      "meetingAddress": "Rendez-vous exemple",
+      "call": "08:00",
+      "start": "09:00",
+      "lunch": "13:00",
+      "wrap": "18:00",
+      "contact": "Contact production exemple",
+      "transport": "Métro / bus",
+      "parking": "Stationnement exemple",
+      "meal": "Déjeuner prévu"
+    },
+    "extra": {
+      "technicalNotes": "Exemple : arrivée du matériel avant la première séquence.",
+      "logistics": "Exemple : accès par l'entrée principale.",
+      "safety": "Exemple : garder les sorties dégagées.",
+      "usefulContacts": "Contact régie exemple",
+      "observations": "Données fictives, à remplacer avant usage."
+    },
+    "orientation": "portrait",
+    "crew": [
+      {"name": "Alex Exemple", "role": "Régie", "call": "07:30", "phone": ""}
+    ],
+    "cast": [
+      {"name": "Camille Exemple", "character": "Personnage A", "call": "08:00", "prep": "08:15", "phone": ""}
+    ],
+    "schedule": [
+      {"scene": "1", "start": "09:00", "end": "10:30", "location": "Décor exemple", "description": "Arrivée du personnage", "characters": "Personnage A"}
+    ]
+  }
+}
